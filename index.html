@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青山绿水 · 福大环境与安全工程学院</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0a1f14;color:#e8f5ee;overflow-x:hidden}
+.page{display:none;min-height:100vh;padding:24px 20px 90px;animation:fadeUp .6s ease}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cover{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100vh;padding:20px}
+.cover h1{font-size:clamp(38px,11vw,64px);letter-spacing:.14em;font-weight:700;background:linear-gradient(120deg,#7ee8a8,#3fb87a,#a8e6c1);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.cover .sub{font-size:15px;color:#9dc9b0;letter-spacing:.24em;margin-bottom:8px}
+.cover .en{font-size:11px;color:#5d8a70;letter-spacing:.18em;margin-bottom:36px}
+.cover .line{width:60px;height:2px;background:linear-gradient(90deg,transparent,#4caf7d,transparent);margin:0 auto 30px}
+.cover .org{font-size:14px;color:#b8dcc6;line-height:2}
+.cover .org b{color:#7ee8a8;font-weight:600}
+.scroll-hint{margin-top:44px;font-size:12px;color:#5d8a70;letter-spacing:.2em;animation:bob 2s infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.sec-tag{display:inline-block;font-size:11px;letter-spacing:.24em;color:#4caf7d;border:1px solid #2d5c42;padding:5px 12px;border-radius:20px;margin-bottom:16px}
+.sec-title{font-size:clamp(26px,7.5vw,38px);font-weight:700;line-height:1.35;margin-bottom:6px;color:#eafaf0}
+.sec-title em{font-style:normal;color:#7ee8a8}
+.sec-en{font-size:11px;color:#5d8a70;letter-spacing:.16em;margin-bottom:26px}
+.card{background:linear-gradient(160deg,rgba(30,68,48,.55),rgba(16,38,27,.55));border:1px solid #24503a;border-radius:16px;padding:20px;margin-bottom:16px}
+.card h3{font-size:17px;color:#8fe8b4;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:'';width:4px;height:16px;background:#4caf7d;border-radius:2px;flex-shrink:0}
+.card p{font-size:14.5px;line-height:1.95;color:#c5e3d2;text-align:justify}
+.card p+p{margin-top:10px}
+.card .num{font-size:11px;color:#4caf7d;letter-spacing:.2em;margin-bottom:6px}
+.stat{display:flex;gap:12px;margin-bottom:16px}
+.stat div{flex:1;background:rgba(30,68,48,.4);border:1px solid #24503a;border-radius:14px;padding:16px 10px;text-align:center}
+.stat b{display:block;font-size:clamp(20px,6vw,28px);color:#7ee8a8;font-weight:700;margin-bottom:4px}
+.stat span{font-size:11px;color:#8bb59c;line-height:1.5}
+.step{display:flex;gap:14px;margin-bottom:18px}
+.step .dot{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#3fb87a,#2d8a5c);color:#08210f;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:15px}
+.step .txt{flex:1}
+.step .txt h4{font-size:16px;color:#8fe8b4;margin-bottom:6px}
+.step .txt p{font-size:14px;line-height:1.9;color:#bcd9c8;text-align:justify}
+.quote{border-left:3px solid #4caf7d;padding:14px 16px;margin:20px 0;background:rgba(76,175,125,.08);border-radius:0 12px 12px 0}
+.quote p{font-size:15px;line-height:2;color:#a8e6c1;font-style:italic}
+.quote span{display:block;margin-top:8px;font-size:12px;color:#6fa886;font-style:normal}
+.party{background:linear-gradient(150deg,rgba(120,40,40,.35),rgba(60,25,25,.4));border:1px solid #6b3535;border-radius:16px;padding:20px;margin-bottom:16px}
+.party h3{color:#f0a8a8;font-size:17px;margin-bottom:10px}
+.party p{font-size:14.5px;line-height:1.95;color:#e0c5c5;text-align:justify}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:12px 16px 20px;background:linear-gradient(transparent,rgba(6,20,13,.96) 40%);z-index:99}
+.nav button{flex:1;padding:14px;border:none;border-radius:12px;font-size:15px;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:.2s}
+.nav .prev{background:rgba(40,80,58,.6);color:#a8d8bc;border:1px solid #2d5c42;flex:0 0 34%}
+.nav .next{background:linear-gradient(120deg,#3fb87a,#2d8a5c);color:#08210f}
+.nav button:active{transform:scale(.97)}
+.nav button:disabled{opacity:.3;cursor:not-allowed}
+.bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,#3fb87a,#7ee8a8);width:0;transition:width .4s;z-index:100}
+.q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.q-head span{font-size:12px;color:#8bb59c;letter-spacing:.1em}
+.q-count{background:rgba(76,175,125,.15);border:1px solid #2d5c42;padding:5px 14px;border-radius:20px;color:#7ee8a8;font-size:13px;font-weight:600}
+.q-text{font-size:17px;line-height:1.85;color:#eafaf0;margin-bottom:20px;font-weight:600}
+.opt{background:rgba(30,68,48,.45);border:1px solid #24503a;border-radius:12px;padding:15px 16px;margin-bottom:11px;font-size:15px;line-height:1.7;color:#c5e3d2;cursor:pointer;transition:.2s;display:flex;gap:10px}
+.opt .k{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:rgba(76,175,125,.2);color:#8fe8b4;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.opt:active{transform:scale(.985)}
+.opt.right{background:rgba(60,160,100,.25);border-color:#4caf7d;color:#c8f5da}
+.opt.right .k{background:#4caf7d;color:#08210f}
+.opt.wrong{background:rgba(160,60,60,.22);border-color:#a05050;color:#f0c8c8}
+.opt.wrong .k{background:#a05050;color:#fff}
+.opt.lock{pointer-events:none;opacity:.75}
+.opt.lock.right{opacity:1}
+.explain{display:none;background:rgba(76,175,125,.1);border-left:3px solid #4caf7d;padding:14px 16px;border-radius:0 12px 12px 0;margin-top:16px}
+.explain.show{display:block;animation:fadeUp .4s}
+.explain h5{font-size:13px;color:#7ee8a8;margin-bottom:6px}
+.explain p{font-size:14px;line-height:1.9;color:#bcd9c8;text-align:justify}
+.result{text-align:center;padding:20px 0}
+.score-ring{width:150px;height:150px;margin:0 auto 24px;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:8}
+.score-ring .bg{stroke:#24503a}
+.score-ring .fg{stroke:#4caf7d;stroke-linecap:round;transition:stroke-dashoffset 1.2s ease}
+.score-ring .val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.score-ring .val b{font-size:38px;color:#7ee8a8;font-weight:700}
+.score-ring .val span{font-size:11px;color:#8bb59c;letter-spacing:.14em}
+.badge{display:inline-block;background:linear-gradient(120deg,#3fb87a,#2d8a5c);color:#08210f;padding:9px 22px;border-radius:24px;font-size:15px;font-weight:700;letter-spacing:.1em;margin-bottom:20px}
+.result p{font-size:14.5px;line-height:2;color:#bcd9c8;text-align:justify}
+.end{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100vh;padding:24px 20px 90px}
+.end h2{font-size:clamp(28px,8vw,42px);color:#7ee8a8;margin-bottom:18px;letter-spacing:.1em}
+.end p{font-size:15px;line-height:2.1;color:#a8d8bc;max-width:520px;text-align:justify}
+.end .slogan{margin-top:30px;font-size:17px;color:#eafaf0;letter-spacing:.2em;line-height:2}
+.btn-link{display:inline-block;margin-top:26px;padding:13px 28px;border:1px solid #2d5c42;border-radius:24px;color:#8fe8b4;font-size:14px;text-decoration:none;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+
+<div class="page active" id="p0">
+  <div class="cover">
+    <div class="sub">福 州 大 学</div>
+    <h1>青山绿水</h1>
+    <div class="en">GREEN WATER · BLUE MOUNTAIN</div>
+    <div class="line"></div>
+    <div class="org"><b>环境与安全工程学院</b><br>固废治理 · 污水净化 · 环境管理<br>专业学习与生态文明实践</div>
+    <div class="scroll-hint">向 下 阅 读</div>
+  </div>
+</div>
+
+<div class="page" id="p1">
+  <span class="sec-tag">序 · PROLOGUE</span>
+  <h2 class="sec-title">为什么是<em>环境</em></h2>
+  <div class="sec-en">WHY ENVIRONMENT</div>
+  <div class="card">
+    <p>从闽江之畔到武夷山下，从福州城的每一条内河到八闽大地的每一片山林，环境工程这门专业，做的是一件很朴素的事——让水回到清，让山回到绿，让垃圾找到该去的地方。</p>
+    <p>福州大学环境与安全工程学院自 1958 年建院以来，六十余载始终扎根福建、服务全国，在水污染控制、固体废物资源化、环境风险防控等方向持续深耕，为国家生态文明建设输送了一批又一批专业人才。</p>
+  </div>
+  <div class="stat">
+    <div><b>1958</b><span>建院年份</span></div>
+    <div><b>60+</b><span>年办学积淀</span></div>
+    <div><b>3</b><span>核心方向</span></div>
+  </div>
+  <div class="quote"><p>绿水青山就是金山银山。</p><span>—— 习近平</span></div>
+</div>
+
+<div class="page" id="p2">
+  <span class="sec-tag">方向一 · SOLID WASTE</span>
+  <h2 class="sec-title">固体废物<em>治理</em></h2>
+  <div class="sec-en">SOLID WASTE TREATMENT</div>
+  <div class="card">
+    <h3>从垃圾围城到无废城市</h3>
+    <p>固体废物治理的核心思路是减量化、资源化、无害化。它不是简单地把垃圾运走埋掉，而是让每一吨废弃物都尽可能重新变成资源。</p>
+  </div>
+  <div class="step"><div class="dot">1</div><div class="txt"><h4>源头减量</h4><p>通过绿色设计、清洁生产、限制过度包装，从生产端减少废物产生量。这是成本最低、效益最高的一环。</p></div></div>
+  <div class="step"><div class="dot">2</div><div class="txt"><h4>分类收集</h4><p>四分类体系是资源化的前提。可回收物进入再生链条，厨余垃圾进入生化处理，有害垃圾单独安全处置。</p></div></div>
+  <div class="step"><div class="dot">3</div><div class="txt"><h4>资源化利用</h4><p>焚烧发电、堆肥制肥、金属回收、建材再生——固废被称为城市矿山，关键在于有没有能力把它挖出来。</p></div></div>
+  <div class="step"><div class="dot">4</div><div class="txt"><h4>安全处置</h4><p>对无法资源化的部分，采用卫生填埋或安全填埋，配套防渗、导排、渗滤液处理系统，防止二次污染。</p></div></div>
+</div>
+
+<div class="page" id="p3">
+  <span class="sec-tag">方向二 · WASTEWATER</span>
+  <h2 class="sec-title">污水<em>治理</em></h2>
+  <div class="sec-en">WASTEWATER TREATMENT</div>
+  <div class="card"><h3>水的旅程</h3><p>一滴污水从排入管网到重回河流，要经过多道关卡。环境工程师设计的，就是这条看不见的净化之路。</p></div>
+  <div class="step"><div class="dot">一</div><div class="txt"><h4>预处理</h4><p>格栅拦截大块杂物，沉砂池去除砂砾，调节池均衡水量水质。这一步保护后续设备不被损坏。</p></div></div>
+  <div class="step"><div class="dot">二</div><div class="txt"><h4>一级处理</h4><p>通过初沉池物理沉淀，去除悬浮固体，通常能削减三到五成的污染负荷。</p></div></div>
+  <div class="step"><div class="dot">三</div><div class="txt"><h4>二级生化处理</h4><p>核心环节。活性污泥法、A2/O、MBR 等工艺借助微生物代谢，降解有机物并脱氮除磷。COD、氨氮在这里被大幅削减。</p></div></div>
+  <div class="step"><div class="dot">四</div><div class="txt"><h4>深度处理与消毒</h4><p>混凝沉淀、过滤、紫外或次氯酸钠消毒，使出水达到排放标准或再生水回用标准。</p></div></div>
+  <div class="quote"><p>让每一滴回归河流的水，都干净得可以放心。</p><span>—— 环境工程人的日常</span></div>
+</div>
+
+<div class="page" id="p4">
+  <span class="sec-tag">方向三 · MANAGEMENT</span>
+  <h2 class="sec-title">环境<em>管理</em></h2>
+  <div class="sec-en">ENVIRONMENTAL MANAGEMENT</div>
+  <div class="card"><h3>技术之外，还需要制度</h3><p>治理污染靠技术，防止污染靠管理。环境管理是把工程手段、法律约束、经济激励和社会参与拧成一股绳的学科。</p></div>
+  <div class="card"><div class="num">01 / 环境影响评价</div><p>建设项目开工前，必须评估其对环境的潜在影响，提出防治措施。这是预防为主原则最重要的制度抓手。</p></div>
+  <div class="card"><div class="num">02 / 排污许可与总量控制</div><p>持证排污、按证排污。通过核定允许排放量，把区域环境容量转化为可管理的指标。</p></div>
+  <div class="card"><div class="num">03 / 环境监测与执法</div><p>水质、大气、噪声、土壤的连续监测数据，是环境执法和绩效考核的客观依据。</p></div>
+  <div class="card"><div class="num">04 / 环境风险防控</div><p>突发环境事件应急预案、危化品管理、尾矿库风险排查——防患于未然，永远优于事后补救。</p></div>
+</div>
+
+<div class="page" id="p5">
+  <span class="sec-tag">党建 · PARTY BUILDING</span>
+  <h2 class="sec-title">生态<em>文明</em>与时代使命</h2>
+  <div class="sec-en">ECOLOGICAL CIVILIZATION</div>
+  <div class="party"><h3>两山理念</h3><p>绿水青山就是金山银山，深刻揭示了生态环境保护与经济社会发展之间的辩证统一关系。保护生态环境就是保护生产力，改善生态环境就是发展生产力。</p></div>
+  <div class="party"><h3>双碳目标</h3><p>2030 年前实现碳达峰、2060 年前实现碳中和。这不仅是能源结构的变革，更对固废资源化、污水处理节能降耗、工艺低碳化提出了全新要求，也是环境专业青年大有可为的主战场。</p></div>
+  <div class="party"><h3>美丽中国建设</h3><p>生态文明建设已纳入中国特色社会主义事业五位一体总体布局。深入打好污染防治攻坚战，持续改善生态环境质量，是新时代赋予环境工作者的历史责任。</p></div>
+  <div class="quote"><p>人不负青山，青山定不负人。</p><span>—— 习近平</span></div>
+</div>
+
+<div class="page" id="p6">
+  <span class="sec-tag">测试 · QUIZ</span>
+  <h2 class="sec-title">知识<em>小测</em></h2>
+  <div class="sec-en">10 QUESTIONS</div>
+  <div id="quizBox">
+    <div class="q-head">
+      <span class="q-count" id="qCount">1 / 10</span>
+      <span id="qScore">得分 0</span>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div id="qOpts"></div>
+    <div class="explain" id="qExplain">
+      <h5>解析</h5>
+      <p id="qExplainTxt"></p>
+    </div>
+  </div>
+  <div id="resultBox" style="display:none">
+    <div class="result">
+      <div class="score-ring">
+        <svg width="150" height="150">
+          <circle class="bg" cx="75" cy="75" r="64"></circle>
+          <circle class="fg" id="ring" cx="75" cy="75" r="64" stroke-dasharray="402" stroke-dashoffset="402"></circle>
+        </svg>
+        <div class="val"><b id="finalScore">0</b><span>SCORE</span></div>
+      </div>
+      <div class="badge" id="finalBadge"></div>
+      <p id="finalMsg"></p>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="p7">
+  <div class="end">
+    <h2>结语</h2>
+    <p>环境工程是一门关于归还的学科——把清澈归还给河流，把洁净归还给天空，把绿色归还给山川，把健康归还给每一个人。</p>
+    <p style="margin-top:14px">福州大学环境与安全工程学院，愿与每一位关心这片土地的人同行。也欢迎更多有志青年加入我们，一起把论文写在八闽大地上，写在祖国的绿水青山之间。</p>
+    <div class="slogan">青山常在 · 绿水长流</div>
+    <a class="btn-link" href="https://es.fzu.edu.cn/" target="_blank">访问学院官网 →</a>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="prev" id="btnPrev" onclick="go(-1)">上一页</button>
+  <button class="next" id="btnNext" onclick="go(1)">下一页</button>
+</div>
+
+<script>
+var cur=0,total=8;
+function show(n){
+  var ps=document.querySelectorAll('.page');
+  for(var i=0;i<ps.length;i++){ps[i].classList.toggle('active',i===n);}
+  document.getElementById('btnPrev').disabled=(n===0);
+  document.getElementById('btnNext').textContent=(n===total-1)?'重新开始':'下一页';
+  document.getElementById('bar').style.width=((n+1)/total*100)+'%';
+  window.scrollTo(0,0);
+}
+function go(d){
+  if(d>0&&cur===total-1){cur=0;show(0);return;}
+  var n=cur+d;
+  if(n<0||n>=total)return;
+  cur=n;show(cur);
+}
+show(0);
+
+var Q=[
+{q:'固体废物治理的三化原则是指？',o:['减量化、资源化、无害化','分类化、集中化、规范化','清洁化、循环化、低碳化','收集化、运输化、处置化'],a:0,e:'三化原则是固废管理的基本方针：源头减量优先，其次资源化利用，最后无害化处置。'},
+{q:'下列哪项不属于生活垃圾四分类？',o:['可回收物','厨余垃圾','有害垃圾','建筑垃圾'],a:3,e:'生活垃圾分为可回收物、厨余垃圾、有害垃圾、其他垃圾四类。建筑垃圾属于工程渣土，需单独申报处置。'},
+{q:'污水处理中，去除有机物和脱氮除磷主要依靠哪个环节？',o:['格栅拦截','初沉池沉淀','二级生化处理','加氯消毒'],a:2,e:'二级生化处理利用微生物代谢降解COD并实现脱氮除磷，是污水处理厂的核心单元。'},
+{q:'A2/O 工艺中的三个功能分区依次是？',o:['好氧—厌氧—缺氧','厌氧—缺氧—好氧','缺氧—好氧—厌氧','厌氧—好氧—缺氧'],a:1,e:'A2/O 即厌氧(Anaerobic)—缺氧(Anoxic)—好氧(Oxic)，依次实现除磷、脱氮、去除有机物。'},
+{q:'建设项目开工前评估其环境影响的制度叫？',o:['排污许可制度','环境影响评价制度','总量控制制度','三同时制度'],a:1,e:'环境影响评价(EIA)是预防为主的核心制度，未通过环评的项目不得开工建设。'},
+{q:'下列哪种固废处置方式最符合资源化理念？',o:['卫生填埋','焚烧发电','露天堆放','简单焚烧'],a:1,e:'焚烧发电将固废转化为电能，属于资源化利用；填埋只是无害化处置，未实现资源回收。'},
+{q:'我国提出的双碳目标中，碳达峰的时间节点是？',o:['2025年前','2030年前','2035年前','2060年前'],a:1,e:'我国承诺2030年前实现碳达峰、2060年前实现碳中和。'},
+{q:'绿水青山就是金山银山理念强调的是？',o:['环境保护优先于经济发展','生态保护与经济发展辩证统一','经济发展优先于环境保护','停止开发以保护生态'],a:1,e:'两山理念指出保护生态环境就是保护生产力，二者不是对立关系，而是辩证统一。'},
+{q:'生态文明建设被纳入中国特色社会主义事业什么总体布局？',o:['三位一体','四位一体','五位一体','六位一体'],a:2,e:'生态文明建设与经济、政治、文化、社会建设并列，构成五位一体总体布局。'},
+{q:'突发环境事件应对中，最重要的原则是？',o:['事后追责','防患于未然','信息公开','群众举报'],a:1,e:'环境风险防控强调预防为主，应急预案、隐患排查远比事后补救更有效。'}
+];
+
+var qi=0,score=0,locked=false;
+function renderQ(){
+  var q=Q[qi];
+  document.getElementById('qCount').textContent=(qi+1)+' / '+Q.length;
+  document.getElementById('qScore').textContent='得分 '+score;
+  document.getElementById('qText').textContent=(qi+1)+'. '+q.q;
+  var box=document.getElementById('qOpts');box.innerHTML='';
+  var keys=['A','B','C','D'];
+  for(var i=0;i<q.o.length;i++){
+    var d=document.createElement('div');
+    d.className='opt';
+    d.innerHTML='<span class="k">'+keys[i]+'</span><span>'+q.o[i]+'</span>';
+    (function(idx,el){el.onclick=function(){pick(idx,el);};})(i,d);
+    box.appendChild(d);
+  }
+  document.getElementById('qExplain').classList.remove('show');
+  locked=false;
+}
+function pick(i,el){
+  if(locked)return;locked=true;
+  var q=Q[qi];
+  var opts=document.querySelectorAll('#qOpts .opt');
+  for(var n=0;n<opts.length;n++){
+    opts[n].classList.add('lock');
+    if(n===q.a)opts[n].classList.add('right');
+  }
+  if(i===q.a){score+=10;}else{el.classList.add('wrong');}
+  document.getElementById('qExplainTxt').textContent=q.e;
+  document.getElementById('qExplain').classList.add('show');
+  document.getElementById('qScore').textContent='得分 '+score;
+  setTimeout(function(){
+    if(qi<Q.length-1){qi++;renderQ();}else{finish();}
+  },1800);
+}
+function finish(){
+  document.getElementById('quizBox').style.display='none';
+  document.getElementById('resultBox').style.display='block';
+  document.getElementById('finalScore').textContent=score;
+  var b,m;
+  if(score>=90){b='绿水青山守护者';m='非常出色！你对环境工程专业知识和生态文明理念都有扎实的理解。愿你继续在这片领域深耕，把知识变成守护山河的力量。';}
+  else if(score>=70){b='环保先锋';m='不错的成绩！你已经掌握了环境工程的核心框架，部分细节可以再巩固一下。继续学习，你会走得更远。';}
+  else if(score>=50){b='生态学习员';m='已经入门了。建议回看前面几个章节，特别是固废三化原则和污水处理工艺流程，那是专业基础中的基础。';}
+  else{b='刚刚起步';m='没关系，知识小测只是引子。建议从第一页开始重新读一遍，固废、污水、环境管理三大方向都了解一下，再来挑战一次。';}
+  document.getElementById('finalBadge').textContent=b;
+  document.getElementById('finalMsg').textContent=m;
+  setTimeout(function(){
+    document.getElementById('ring').style.strokeDashoffset=402-402*score/100;
+  },100);
+}
+renderQ();
+</script>
+</body>
+</html>
